@@ -1,0 +1,166 @@
+{
+  "name": "ai-react-test-generator",
+  "displayName": "AI React Test Generator",
+  "description": "Automatically generate React unit tests using AI",
+  "version": "1.0.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "react",
+    "testing",
+    "unit-tests",
+    "ai",
+    "claude",
+    "jest",
+    "react-testing-library"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "reactTestGenerator.generateTests",
+        "title": "Generate Tests for Component",
+        "category": "React Test Generator"
+      },
+      {
+        "command": "reactTestGenerator.generateTestsWithContext",
+        "title": "Generate Tests with Custom Context",
+        "category": "React Test Generator"
+      },
+      {
+        "command": "reactTestGenerator.updateTests",
+        "title": "Update Existing Tests",
+        "category": "React Test Generator"
+      },
+      {
+        "command": "reactTestGenerator.configure",
+        "title": "Configure Test Generator",
+        "category": "React Test Generator"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/",
+          "command": "reactTestGenerator.generateTests",
+          "group": "1_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "reactTestGenerator.generateTests",
+          "when": "resourceLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/"
+        },
+        {
+          "command": "reactTestGenerator.generateTestsWithContext",
+          "when": "resourceLangId =~ /^(javascript|javascriptreact|typescript|typescriptreact)$/"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "React Test Generator",
+      "properties": {
+        "reactTestGenerator.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API Key for Claude",
+          "markdownDescription": "Your Anthropic API key. Get one at https://console.anthropic.com/"
+        },
+        "reactTestGenerator.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-20250514",
+          "enum": [
+            "claude-opus-4-20250514",
+            "claude-sonnet-4-20250514",
+            "claude-haiku-4-20250514"
+          ],
+          "description": "Claude model to use"
+        },
+        "reactTestGenerator.framework": {
+          "type": "string",
+          "default": "jest",
+          "enum": [
+            "jest",
+            "vitest"
+          ],
+          "description": "Testing framework"
+        },
+        "reactTestGenerator.testingLibrary": {
+          "type": "string",
+          "default": "react-testing-library",
+          "enum": [
+            "react-testing-library",
+            "enzyme"
+          ],
+          "description": "Testing library preference"
+        },
+        "reactTestGenerator.testLocation": {
+          "type": "string",
+          "default": "__tests__",
+          "description": "Directory for test files relative to component"
+        },
+        "reactTestGenerator.filePattern": {
+          "type": "string",
+          "default": "{componentName}.test.tsx",
+          "description": "Test file naming pattern"
+        },
+        "reactTestGenerator.includeAccessibilityTests": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include accessibility tests"
+        },
+        "reactTestGenerator.includeEdgeCases": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include edge case tests"
+        },
+        "reactTestGenerator.mockStrategy": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "manual",
+            "minimal"
+          ],
+          "description": "How to handle mocks"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "typescript": "^5.0.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0"
+  }
+}
